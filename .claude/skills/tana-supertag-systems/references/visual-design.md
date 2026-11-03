@@ -29,8 +29,9 @@ How a page looks decides whether the person opens it again. This file covers whe
 Rules of thumb:
 - **Top to bottom follows time.** ☀️ plan comes before ✍️ capture, which comes before 🌙 close.
 - **At most 3–5 boxes on a day.** More becomes noise; move it to Home or behind tabs.
-- **Every list needs a stop condition** (NOT DONE, a date window, a status filter, or a result limit), so it stays short on day 100.
-- **Day templates don't always apply.** Days opened before a template change keep their old content. Days created in the background seem to get the template only when first opened (observed, not documented). Use related content for must-see lists and the template for prompts.
+- **Every list needs a stop condition** (NOT DONE, a date window, a status filter, or a result limit), so it stays short on day 100. "Due date < PARENT+1" alone is not enough: overdue tasks pile up forever. Meeting agents create many dated action items, and some belong to other people. Add a lower bound (e.g. > PARENT-14) or an owner filter.
+- **Day templates don't always apply.** Days opened before a template change keep their old content. Days created in the background (calendar sync, the MCP) stayed empty in every case seen so far. Use related content for must-see lists and the template for prompts.
+- **Don't let a design wait on clicks nobody makes.** A week after handover, the 5 side-box searches were still parked on a past day, and the person hadn't opened Tana. Put anything that needs a UI step where the person looks first (today's page), keep the click list to one action per item, and check back.
 
 ## Views: pick by the job
 
@@ -85,7 +86,7 @@ Content width: Auto gives Full width for table, cards, calendar and tabs, and Me
 
 ### Building side boxes for the day page
 
-1. Import each search as a direct child of a **past** day page that already has content. PARENT then means that day. Don't use an empty today: its template may only fill on first open, and adding nodes could stop that.
+1. Import each search as a direct child of **today's** page, after the template's prompts, so PARENT means today and the person sees the boxes the moment they open Tana. If today is empty (no template content), import the template's children first. A past day hides the boxes: on 3 Nov 2026 they were still waiting on 25 Oct, unclicked.
 2. Read back each condition node (`read_node` on the IDs from the import result).
 3. Work out what each box should show with `search_nodes`, e.g. `onDate {date, fieldId, overlaps: true}` for meetings, and give the person one concrete check per box.
 4. Click list for the person:

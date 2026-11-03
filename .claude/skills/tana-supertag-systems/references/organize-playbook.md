@@ -60,7 +60,7 @@ The point of supertags is to define something once and reuse it everywhere, so b
 - **Clear out the old.** Move old template children to an archive node such as "🗄️ Old day dashboards" with `move_node`. Days already written keep their own copies, which have different IDs.
 - **Link working tags in with shared fields.** Add existing instance fields to the daily tag (`- [[^fieldId]]::`, e.g. Linked pattern → `#life pattern`) rather than new look-alikes. In a field, typing a new title creates the linked node, so writing on the day creates the record.
 - **Put quick fields first** on each working tag, with the deeper and ✨ AI fields last (reorder by moving the tag's field tuples).
-- **Today's page** was created before the change, so it doesn't get the new template. Import the same nodes onto it so it matches.
+- **Today's page** was created before the change (or by the MCP), so it doesn't get the new template. Import the same nodes onto it so it matches.
 - **Check every template import:** auto-initialized dates get baked in (see `tana-mcp-notes.md`).
 
 Worked example (Shuaib, 25 Oct 2026):
@@ -73,7 +73,11 @@ Worked example (Shuaib, 25 Oct 2026):
   - ✅ Done today: DONE LAST 1 DAYS;
   - 📅 This week: calendar view of tasks due PARENT-1 < Due date < PARENT+8.
 
-  Side boxes go on the right, review boxes at the bottom. Today's empty page was left alone so the template can fill it when opened.
+  Side boxes go on the right, review boxes at the bottom. Today's empty page was left alone so the template could fill it when opened.
+- 3 Nov, a week later:
+  - The searches still sat on 25 Oct, 26 Oct was still empty, and the person had not opened Tana.
+  - Looking up today with `get_or_create_calendar_node` created an empty day. The prompts were imported onto it, and the 5 searches were moved there (PARENT = today), so each one is a single right-click away from the side panel.
+  - The overdue preview found about 20 old AI-extracted action items, which led to the stop-condition rule in `visual-design.md`.
 - `#Journaling` gained the shared Linked pattern field plus a new Linked experiment field (instance of `#corrective experience`).
 
 ## Procedure
